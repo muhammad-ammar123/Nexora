@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153842">
+  <meta name="description" content="Discover carefully selected shoes, watches, wallets and sunglasses at NEXORA.">
+  <title>NEXORA — Define Your Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html#home" aria-label="NEXORA home">NEXORA<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html#home">Home</a>
+      <a class="nav-link" href="about.html">About</a>
+      <details class="nav-dropdown">
+        <summary class="nav-link">Products<span class="dropdown-caret" aria-hidden="true"></span></summary>
+        <div class="nav-dropdown-menu">
+          <a href="index.html#collection">All Products</a>
+          <a href="index.html?category=Shoes#collection" data-nav-category="Shoes">Shoes</a>
+          <a href="index.html?category=Watches#collection" data-nav-category="Watches">Watches</a>
+          <a href="index.html?category=Sunglasses#collection" data-nav-category="Sunglasses">Sunglasses</a>
+          <a href="index.html?category=Wallets#collection" data-nav-category="Wallets">Wallets</a>
+        </div>
+      </details>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-button" id="openCart" type="button" aria-label="Open cart">
+        <span>Cart</span><span class="bag-count" id="bagCount">0</span>
+      </button>
+      <a class="profile-button" href="profile.html">Account</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="hero-image" id="heroImage" src="watches/a1696993910053_3228.jpg" alt="" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <h1>Define your<br><em>own</em> standard.</h1>
+        <p class="hero-copy">Thoughtful details. Everyday confidence.<br>Find the pieces that make your look yours.</p>
+        <a class="button button-gold" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-caption"><span>01 / 04</span><span>STYLE, IN EVERY DETAIL</span></div>
+    </section>
+
+    <section class="category-section section-wrap" aria-labelledby="categoryHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">A considered collection</p><h2 id="categoryHeading">Shop by category</h2></div>
+        <a class="text-link" href="#collection" data-nav-category="all">View everything <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" type="button" data-category-card="Shoes">
+          <img src="shose/cmp_i1736172275998_9828_0_0.jpg" alt="" loading="lazy">
+          <span class="category-overlay"></span><span class="category-label"><span>01</span><strong>Shoes</strong><small>Step into your own</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" type="button" data-category-card="Watches">
+          <img src="watches/a1694572701337_1360.jpg" alt="" loading="lazy">
+          <span class="category-overlay"></span><span class="category-label"><span>02</span><strong>Watches</strong><small>Make every moment count</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" type="button" data-category-card="Wallets">
+          <img src="wallets/IMG-20231216-WA0105.jpg" alt="" loading="lazy">
+          <span class="category-overlay"></span><span class="category-label"><span>03</span><strong>Wallets</strong><small>Carry what matters</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-card" type="button" data-category-card="Sunglasses">
+          <img src="Sunglasses/2ceebe33.jpg" alt="" loading="lazy">
+          <span class="category-overlay"></span><span class="category-label"><span>04</span><strong>Sunglasses</strong><small>See things differently</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="collection-section" id="collection" aria-labelledby="collectionHeading">
+      <div class="collection-top section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Find your next favourite</p><h2 id="collectionHeading">The collection</h2></div>
+          <button class="filter-toggle button button-outline" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">Filters <span aria-hidden="true">☷</span></button>
+        </div>
+        <div class="collection-toolbar">
+          <div class="sort-and-count">
+            <p id="resultCount" aria-live="polite">44 pieces</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-layout section-wrap">
+        <aside class="filter-panel" id="filterPanel" aria-label="Product filters">
+          <div class="filter-heading"><h3>Filter products</h3><button class="clear-filters" id="clearFilters" type="button">Clear All</button></div>
+          <div class="filter-group">
+            <label class="filter-label" for="categorySelect">Product category</label>
+            <select id="categorySelect" class="filter-select">
+              <option value="all">All products</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Watches">Watches</option>
+              <option value="Wallets">Wallets</option>
+              <option value="Sunglasses">Sunglasses</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="stockSelect">Stock availability</label>
+            <select id="stockSelect" class="filter-select">
+              <option value="all">All products</option>
+              <option value="in-stock">In stock</option>
+              <option value="out-of-stock">Out of stock</option>
+            </select>
+          </div>
+          <fieldset class="filter-group">
+            <legend class="filter-label">Price range <span class="filter-hint">PKR</span></legend>
+            <div class="price-fields">
+              <label for="minPrice">Minimum
+                <span class="price-input-wrap"><span aria-hidden="true">PKR</span><input id="minPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></span>
+              </label>
+              <label for="maxPrice">Maximum
+                <span class="price-input-wrap"><span aria-hidden="true">PKR</span><input id="maxPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Any"></span>
+              </label>
+            </div>
+            <p class="field-error" id="priceError" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend class="filter-label">Product color</legend>
+            <div class="filter-options" id="colorOptions"></div>
+          </fieldset>
+          <button class="button button-gold apply-filters" id="applyFilters" type="button">Apply Filters</button>
+        </aside>
+        <div class="product-area">
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-mark" aria-hidden="true">⌕</span>
+            <h3>No pieces found</h3>
+            <p>Try changing your filters or clearing your selection.</p>
+            <button class="button button-dark" id="emptyClear" type="button">Clear All</button>
+          </div>
+        </div>
+      </div>
+      <div class="load-more-wrap section-wrap"><button class="button button-outline load-more-button" id="showMoreProducts" type="button" hidden>Show more products</button></div>
+    </section>
+
+    <section class="promise section-wrap">
+      <div><span class="promise-index">01</span><h3>Selected with intention</h3><p>Considered pieces for the details that matter.</p></div>
+      <div><span class="promise-index">02</span><h3>Made for every day</h3><p>Style that feels as good as it looks.</p></div>
+      <div><span class="promise-index">03</span><h3>Easy to make yours</h3><p>A simpler way to find your next favourite.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main section-wrap">
+      <div class="footer-brand"><a class="wordmark" href="#home">NEXORA<span>.</span></a><p>Everything that defines modern style.<br>Find your next favourite, right here.</p><div class="footer-socials" aria-label="NEXORA social media"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.5-.45-5.1a2.8 2.8 0 0 0-1.97-1.98C18.98 4.5 12 4.5 12 4.5s-6.98 0-8.58.42A2.8 2.8 0 0 0 1.45 6.9C1 8.5 1 12 1 12s0 3.5.45 5.1a2.8 2.8 0 0 0 1.97 1.98c1.6.42 8.58.42 8.58.42s6.98 0 8.58-.42a2.8 2.8 0 0 0 1.97-1.98C23 15.5 23 12 23 12Z"></path><path d="m9.75 15.5 6-3.5-6-3.5v7Z" class="social-icon-cutout"></path></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h3V1h-3.1C11 1 9 3.6 9 6.6v1.9H6V13h3v10h5V13h3.7l.5-4.5H14Z"></path></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" class="social-icon-cutout"></circle></svg></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2h3c.25 2.1 1.4 3.7 3.5 4.5V9.7c-1.5-.06-2.8-.5-3.9-1.25V16a6 6 0 1 1-5.2-5.94v3.25a2.8 2.8 0 1 0 1.5 2.49V2Z"></path></svg></a></div></div>
+      <nav class="footer-links footer-nav" aria-label="Explore NEXORA">
+        <h3>Explore</h3><a href="#home">Home</a><a href="about.html">About Us</a>
+        <details class="footer-products-dropdown">
+          <summary>Products<span aria-hidden="true"></span></summary>
+          <div class="footer-products-menu">
+            <a href="#collection">All Products</a>
+            <a href="index.html?category=Shoes#collection" data-nav-category="Shoes">Shoes</a>
+            <a href="index.html?category=Watches#collection" data-nav-category="Watches">Watches</a>
+            <a href="index.html?category=Sunglasses#collection" data-nav-category="Sunglasses">Sunglasses</a>
+            <a href="index.html?category=Wallets#collection" data-nav-category="Wallets">Wallets</a>
+          </div>
+        </details>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="footer-info-column"><nav class="footer-links footer-nav" aria-label="Information"><h3>Information</h3><a href="privacy-policy.html#privacy-policy">Privacy Policy</a><a href="privacy-policy.html#terms-and-conditions">Terms &amp; Conditions</a><a href="privacy-policy.html#return-refund-policy">Return &amp; Refund Policy</a></nav><div class="payment-methods"><h3>Payment methods</h3><div class="payment-method-list"><span class="payment-method"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg><span>Cash on delivery</span><strong>COD</strong></span><span class="payment-method"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 5.5h4M10 18.5h4"></path></svg><span>EasyPaisa</span></span></div></div></div>
+      <div class="footer-links"><h3>Stay in the know</h3><p>Occasional notes on new arrivals and good style.</p><form class="newsletter-form" id="newsletterForm"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">↗</button></form><p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p></div>
+    </div>
+    <div class="footer-bottom section-wrap"><span>© 2026 NEXORA. All rights reserved.</span><span>DEFINE YOUR STYLE. ELEVATE YOUR PRESENCE.</span></div>
+  </footer>
+
+  <dialog class="quick-view" id="quickView" aria-labelledby="quickViewTitle">
+    <button class="dialog-close" id="closeQuickView" type="button" aria-label="Close product details">×</button>
+    <div id="quickViewContent"></div>
+  </dialog>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-header"><h2 id="cartTitle">Your cart <span id="cartItemCount"></span></h2><button class="dialog-close inline-close" id="closeCart" type="button" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><p>Your cart is waiting for something good.</p><button class="button button-dark" id="continueShopping" type="button">Continue exploring</button></div>
+    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><strong id="cartSubtotal">PKR 0</strong></div><p>Free delivery on orders above PKR 5,000.</p><button class="button button-gold checkout-button" id="cartCheckout" type="button">Proceed to checkout <span aria-hidden="true">→</span></button></div>
+  </dialog>
+
+  <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <button class="dialog-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+    <div class="checkout-layout">
+      <div class="checkout-form-wrap">
+        <p class="eyebrow">Almost yours</p><h2 id="checkoutTitle">Checkout</h2>
+        <p class="checkout-note">Review your delivery details before placing your order. You must be logged in and use your account email. <a href="profile.html" target="_blank" rel="noopener noreferrer">Log in or register</a>.</p>
+        <form id="checkoutForm" autocomplete="off">
+          <div class="checkout-info-header">
+            <div>
+              <h3>Delivery details</h3>
+              <p id="checkoutProfileStatus" aria-live="polite">Loading saved details…</p>
+            </div>
+            <button class="checkout-edit-info" id="editCheckoutInfo" type="button" aria-pressed="false" hidden>Edit info</button>
+          </div>
+          <div class="checkout-fields">
+            <label for="buyerName">Full name</label><input id="buyerName" name="name" data-name-only autocomplete="off" minlength="3" maxlength="15" required>
+            <label for="buyerEmail">Email address</label><input id="buyerEmail" name="email" type="email" autocomplete="off" maxlength="254" required>
+            <label for="buyerPhone">WhatsApp number</label><input id="buyerPhone" name="phone" data-whatsapp-number type="tel" inputmode="numeric" autocomplete="off" maxlength="12" pattern="03[0-9]{2}-[0-9]{7}" placeholder="0312-3456789" title="Enter your WhatsApp number as 0312-3456789." required>
+            <label for="buyerAddress">Delivery address</label><textarea id="buyerAddress" name="address" data-trimmed-required rows="2" autocomplete="off" maxlength="300" required></textarea>
+            <label for="buyerCity">City</label><input id="buyerCity" name="city" data-city-only autocomplete="off" minlength="5" maxlength="100" title="Enter a city name using at least five letters." required>
+          </div>
+          <fieldset class="payment-options">
+            <legend>Payment method</legend>
+            <label><input type="radio" name="payment" value="COD" checked><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span></label>
+            <label><input type="radio" name="payment" value="EasyPaisa"><span><strong>EasyPaisa manual transfer</strong><small>Transfer now; verification is completed manually.</small></span></label>
+          </fieldset>
+          <div class="easypaisa-instructions" id="easypaisaInstructions" hidden>
+            <p><strong>Account title:</strong> <span id="paymentAccountName"></span></p>
+            <p><strong>EasyPaisa number:</strong> <span id="paymentAccountNumber"></span> <button id="copyAccountNumber" type="button">Copy</button></p>
+            <p class="payment-reminder">After transferring, enter the transaction ID from your EasyPaisa receipt. Payment is checked manually.</p>
+            <label for="transactionId">Transaction ID</label><input id="transactionId" name="transactionId" autocomplete="off">
+            <label for="paymentReceipt">Upload payment receipt</label><input id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" aria-describedby="paymentReceiptHelp">
+            <small class="receipt-help" id="paymentReceiptHelp">Choose a receipt image or PDF (maximum 1 MB). It is stored with your order.</small>
+            <label class="payment-confirm"><input id="paymentConfirmed" type="checkbox"><span>I have transferred the order amount.</span></label>
+          </div>
+          <p class="checkout-error" id="checkoutError" aria-live="polite"></p>
+          <label class="checkout-consent" for="checkoutPolicyAgreement">
+            <input id="checkoutPolicyAgreement" name="policyAgreement" type="checkbox" required>
+            <span>I have read and agree to the <a href="privacy-policy.html#privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="privacy-policy.html#terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.</span>
+          </label>
+          <button class="button button-dark place-order" type="submit">Order now <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <aside class="checkout-summary"><h3>Your order</h3><div id="checkoutItems"></div><div class="checkout-totals"><p><span>Subtotal</span><strong id="checkoutSubtotal"></strong></p><p><span>Delivery</span><strong id="checkoutDelivery"></strong></p><p class="grand-total"><span>Total</span><strong id="checkoutTotal"></strong></p></div></aside>
+    </div>
+  </dialog>
+
+  <dialog class="confirmation-dialog" id="confirmationDialog" aria-labelledby="confirmationTitle">
+    <button class="dialog-close" id="closeConfirmation" type="button" aria-label="Close order confirmation">×</button>
+    <div class="confirmation-content"><span class="confirmation-check" aria-hidden="true">✓</span><p class="eyebrow">Thank you for choosing NEXORA</p><h2 id="confirmationTitle">Order received.</h2><p id="confirmationMessage"></p><p class="order-cancellation-notice">You can cancel this order from your account within 2 hours of placing it. After 2 hours, cancellation is no longer available.</p><div id="confirmationDetails"></div><button class="button button-dark" id="finishOrder" type="button">Continue exploring</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

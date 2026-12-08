@@ -1,0 +1,32 @@
+{
+  "name": "nexora-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXORA Express and MongoDB application server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "admin:promote": "node scripts/promote-admin.js",
+    "check": "node --check index.js && node --check app.js && node --check routes.js && node --check models.js && node --check email.js && node --check ..\\admin\\admin.js && node --check ..\\js\\api.js && node --check ..\\js\\app.js && node --check ..\\js\\password-reset.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.6.4",
+    "pdfkit": "^0.21.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.3",
+    "supertest": "^7.0.0"
+  }
+}

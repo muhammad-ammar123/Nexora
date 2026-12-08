@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153842">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Store Admin — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/api.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="wordmark" href="../index.html">NEXORA<span>.</span><small>STORE ADMIN</small></a>
+    <div class="admin-header-actions">
+      <a href="../index.html" target="_blank" rel="noopener noreferrer">View store <span aria-hidden="true">↗</span></a>
+      <button id="adminMyProfile" type="button" hidden>My profile</button>
+      <button id="adminLogout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-login-card" id="adminLoginPanel" aria-labelledby="adminLoginTitle">
+      <p class="eyebrow">Store management</p>
+      <h1 id="adminLoginTitle">Admin sign in</h1>
+      <p>Sign in with your NEXORA account that has administrator access.</p>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Email address</label>
+        <input id="adminEmail" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="adminPassword">Password</label>
+        <div class="admin-password-field">
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button class="admin-password-toggle" type="button" data-password-toggle="adminPassword" aria-controls="adminPassword" aria-pressed="false" aria-label="Show password">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="password-eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="password-eye-open" cx="12" cy="12" r="3"/><path class="password-eye-closed" d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2A16.3 16.3 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.5-1.1"/></svg>
+          </button>
+        </div>
+        <p class="admin-message admin-error" id="adminLoginError" aria-live="polite"></p>
+        <button class="button button-dark" type="submit">Sign in</button>
+        <button class="admin-forgot-password" id="adminForgotPasswordLink" type="button">Forgot password?</button>
+      </form>
+    </section>
+
+    <dialog class="password-reset-dialog" id="adminForgotPasswordDialog" aria-labelledby="adminForgotPasswordTitle">
+      <button class="dialog-close" id="closeAdminForgotPassword" type="button" aria-label="Close password reset">×</button>
+      <div class="password-reset-content">
+        <p class="eyebrow">Admin account recovery</p>
+        <h2 id="adminForgotPasswordTitle">Reset your password</h2>
+        <p>Enter the email address on your account. If it matches, we’ll send you a secure reset link.</p>
+        <form id="adminForgotPasswordForm">
+          <label for="adminForgotPasswordEmail">Email address</label>
+          <input id="adminForgotPasswordEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <p class="signup-error" id="adminForgotPasswordError" aria-live="polite"></p>
+          <button class="button button-dark" type="submit">Send reset link</button>
+        </form>
+        <p class="signup-status" id="adminForgotPasswordStatus" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <section class="admin-dashboard" id="adminDashboard" hidden aria-labelledby="adminTitle">
+      <div class="admin-page-heading">
+        <div><p class="eyebrow">Store management</p><h1 id="adminTitle">Product catalog</h1></div>
+        <div class="admin-heading-actions">
+          <p id="adminIdentity"></p>
+          <div class="admin-sales-export">
+            <label for="dailySalesDate">Sales date
+              <input id="dailySalesDate" type="date">
+            </label>
+            <button class="button button-dark" id="downloadDailySales" type="button">Download Excel</button>
+          </div>
+          <p class="admin-message" id="dailySalesStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <nav class="admin-section-nav" aria-label="Admin sections">
+        <button class="is-selected" id="showProductsView" type="button" aria-pressed="true">Catalog &amp; inventory</button>
+        <button id="showUsersView" type="button" aria-pressed="false">User management</button>
+      </nav>
+      <div id="productManagementView">
+        <div class="admin-stat-grid" aria-label="Catalog summary">
+          <article class="admin-stat-card"><span>Total products</span><strong id="totalProducts">0</strong></article>
+          <article class="admin-stat-card"><span>Units on hand</span><strong id="stockUnits">0</strong></article>
+          <article class="admin-stat-card"><span>Low stock · 5 or fewer</span><strong id="lowStockProducts">0</strong></article>
+          <article class="admin-stat-card"><span>Out of stock</span><strong id="outOfStockProducts">0</strong></article>
+        </div>
+        <div class="admin-toolbar">
+          <label class="admin-search"><span class="sr-only">Search products</span><input id="productSearch" type="search" placeholder="Search title, category, description or keyword"></label>
+          <label class="admin-category-filter"><span class="sr-only">Filter products by category</span><select id="productCategoryFilter"><option value="all">All categories</option></select></label>
+          <button class="button button-dark" id="addProduct" type="button">Add product <span aria-hidden="true">+</span></button>
+        </div>
+        <p class="admin-message" id="productListStatus" aria-live="polite">Loading products…</p>
+        <div class="admin-table-wrap">
+          <table class="admin-product-table admin-catalog-table">
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Inventory</th><th>Listing</th><th>Actions</th></tr></thead>
+            <tbody id="adminProductRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <section id="userManagementView" hidden aria-labelledby="adminTitle">
+        <div class="admin-toolbar">
+          <label class="admin-search"><span class="sr-only">Search registered users</span><input id="userSearch" type="search" maxlength="80" placeholder="Search name, email, phone or city"></label>
+        </div>
+        <p class="admin-message" id="userListStatus" aria-live="polite">Loading users…</p>
+        <div class="admin-table-wrap">
+          <table class="admin-product-table admin-user-table">
+            <thead><tr><th>User</th><th>Contact</th><th>Account type</th><th>Joined</th><th>Orders</th><th>Non-cancelled value</th><th>Actions</th></tr></thead>
+            <tbody id="adminUserRows"></tbody>
+          </table>
+        </div>
+        <div class="admin-pagination" id="userPagination">
+          <button class="button button-outline" id="previousUserPage" type="button">Previous</button>
+          <span id="userPageLabel" aria-live="polite">Page 1 of 1</span>
+          <button class="button button-outline" id="nextUserPage" type="button">Next</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="admin-product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <button class="dialog-close" id="closeProductDialog" type="button" aria-label="Close product editor">×</button>
+    <div class="admin-dialog-content">
+      <div class="admin-product-dialog-heading">
+        <p class="eyebrow">Catalog</p>
+        <h2 id="productDialogTitle">Add product</h2>
+        <p class="admin-image-help">Add 1–4 JPG, PNG, or WebP product photos, up to 5 MB each. The first photo is the storefront cover.</p>
+      </div>
+      <form id="productForm" enctype="multipart/form-data">
+        <div class="admin-product-fields">
+          <div class="admin-field"><label for="productName">Product title</label><input id="productName" name="name" minlength="2" maxlength="120" required></div>
+          <div class="admin-field"><label for="productCategory">Category</label><select id="productCategory" name="category" required><option value="">Choose category</option><option>Shoes</option><option>Watches</option><option>Wallets</option><option>Sunglasses</option><option value="__add_category__">+ Add new category…</option></select></div>
+          <div class="admin-field"><label for="productSubcategory">Product type</label><input id="productSubcategory" name="subcategory" maxlength="80" required></div>
+          <div class="admin-field"><label for="productColor">Color</label><input id="productColor" name="color" maxlength="40" required></div>
+          <div class="admin-field"><label for="productPrice">Price (PKR)</label><input id="productPrice" name="price" type="number" min="0" step="1" required></div>
+          <div class="admin-field"><label for="productPreviousPrice">Previous price (optional)</label><input id="productPreviousPrice" name="previousPrice" type="number" min="0" step="1"></div>
+          <div class="admin-field admin-field-wide"><label for="productDescription">Description</label><textarea id="productDescription" name="description" rows="4" minlength="10" maxlength="2000" placeholder="Describe the product's materials, details, and fit." required></textarea><small class="admin-field-hint">10–2,000 characters. Displayed on the storefront product detail.</small></div>
+          <div class="admin-field"><label for="productKeywords">Keywords</label><input id="productKeywords" name="keywords" maxlength="838" placeholder="leather, everyday, gift"><small class="admin-field-hint">Optional, comma-separated. Up to 20 keywords.</small></div>
+          <div class="admin-field admin-field-wide"><label for="productImageFile">Product photos</label><input id="productImageFile" name="imageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small class="admin-field-hint" id="imageFileHint">Choose 1–4 photos (max 5 MB each). On edit, selecting photos replaces the current gallery.</small></div>
+          <div class="admin-field"><label for="productStockQuantity">Stock on hand (units)</label><input id="productStockQuantity" name="stockQuantity" type="number" min="0" max="1000000" step="1" value="0" required><small class="admin-field-hint">Zero marks the item out of stock. Quantities of five or fewer are flagged as low stock.</small></div>
+          <div class="admin-product-flags admin-field-wide">
+            <label><input id="productFeatured" name="featured" type="checkbox"> Featured</label>
+            <label><input id="productActive" name="active" type="checkbox" checked> Visible in store</label>
+          </div>
+          <div class="admin-image-preview admin-field-wide" id="imagePreviewWrap" hidden>
+            <div class="admin-image-preview-grid" id="productImagePreview" aria-label="Product image previews"></div>
+          </div>
+        </div>
+        <p class="admin-message admin-error" id="productFormError" aria-live="polite"></p>
+        <div class="admin-form-actions">
+          <button class="button button-outline" id="cancelProduct" type="button">Cancel</button>
+          <button class="button button-dark" id="saveProduct" type="submit">Save product</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="admin-confirm-dialog" id="productDeleteDialog" aria-labelledby="productDeleteTitle">
+    <button class="dialog-close" id="closeProductDelete" type="button" aria-label="Close delete confirmation">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow">Remove from catalog</p>
+      <h2 id="productDeleteTitle">Delete product?</h2>
+      <p id="productDeletePrompt" class="admin-image-help"></p>
+      <p class="admin-message admin-error" id="productDeleteError" aria-live="polite"></p>
+      <div class="admin-form-actions">
+        <button class="button button-outline" id="cancelProductDelete" type="button">Cancel</button>
+        <button class="button button-dark admin-danger-button" id="confirmProductDelete" type="button">Delete product</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="admin-confirm-dialog" id="userDeleteDialog" aria-labelledby="userDeleteTitle">
+    <button class="dialog-close" id="closeUserDelete" type="button" aria-label="Close delete confirmation">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow">User management</p>
+      <h2 id="userDeleteTitle">Delete user?</h2>
+      <p id="userDeletePrompt" class="admin-image-help"></p>
+      <p class="admin-message admin-error" id="userDeleteError" aria-live="polite"></p>
+      <div class="admin-form-actions">
+        <button class="button button-outline" id="cancelUserDelete" type="button">Cancel</button>
+        <button class="button button-dark admin-danger-button" id="confirmUserDelete" type="button">Delete user</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="admin-confirm-dialog" id="newCategoryDialog" aria-labelledby="newCategoryTitle">
+    <button class="dialog-close" id="closeNewCategory" type="button" aria-label="Close new category">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow">Catalog</p>
+      <h2 id="newCategoryTitle">Add a category</h2>
+      <p class="admin-image-help">The category becomes available in the catalog after you save a product with it.</p>
+      <form id="newCategoryForm">
+        <div class="admin-field"><label for="newCategoryName">Category name</label><input id="newCategoryName" name="category" minlength="2" maxlength="40" autocomplete="off" required></div>
+        <p class="admin-message admin-error" id="newCategoryError" aria-live="polite"></p>
+        <div class="admin-form-actions">
+          <button class="button button-outline" id="cancelNewCategory" type="button">Cancel</button>
+          <button class="button button-dark" type="submit">Add category</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="admin-product-dialog admin-profile-dialog" id="adminProfileDialog" aria-labelledby="adminProfileTitle">
+    <button class="dialog-close" id="closeAdminProfile" type="button" aria-label="Close profile">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow">Administrator account</p>
+      <h2 id="adminProfileTitle">My profile</h2>
+      <div class="admin-profile-summary">
+        <div><span>Name</span><strong id="adminProfileName"></strong></div>
+        <div><span>Email address</span><strong id="adminProfileEmail"></strong></div>
+      </div>
+      <h3>Update password</h3>
+      <form id="adminPasswordForm">
+        <div class="admin-product-fields">
+          <div class="admin-field admin-field-wide"><label for="adminCurrentPassword">Current password</label><div class="admin-password-field"><input id="adminCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required><button class="admin-password-toggle" type="button" data-password-toggle="adminCurrentPassword" aria-controls="adminCurrentPassword" aria-pressed="false" aria-label="Show current password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="password-eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="password-eye-open" cx="12" cy="12" r="3"/><path class="password-eye-closed" d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2A16.3 16.3 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.5-1.1"/></svg></button></div></div>
+          <div class="admin-field"><label for="adminNewPassword">New password</label><div class="admin-password-field"><input id="adminNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="5" maxlength="128" required><button class="admin-password-toggle" type="button" data-password-toggle="adminNewPassword" aria-controls="adminNewPassword" aria-pressed="false" aria-label="Show new password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="password-eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="password-eye-open" cx="12" cy="12" r="3"/><path class="password-eye-closed" d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2A16.3 16.3 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.5-1.1"/></svg></button></div></div>
+          <div class="admin-field"><label for="adminConfirmPassword">Confirm new password</label><div class="admin-password-field"><input id="adminConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="5" maxlength="128" required><button class="admin-password-toggle" type="button" data-password-toggle="adminConfirmPassword" aria-controls="adminConfirmPassword" aria-pressed="false" aria-label="Show confirmation password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="password-eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle class="password-eye-open" cx="12" cy="12" r="3"/><path class="password-eye-closed" d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2A16.3 16.3 0 0 0 12 19a10 10 0 0 0 4.5-1.1"/></svg></button></div></div>
+        </div>
+        <p class="admin-message" id="adminPasswordStatus" role="status" aria-live="polite"></p>
+        <div class="admin-form-actions">
+          <button class="button button-outline" id="cancelAdminProfile" type="button">Close</button>
+          <button class="button button-dark" id="updateAdminPassword" type="submit">Update password</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="admin-product-dialog admin-user-orders-dialog" id="userOrdersDialog" aria-labelledby="userOrdersTitle">
+    <button class="dialog-close" id="closeUserOrders" type="button" aria-label="Close purchase history">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow">Customer account</p>
+      <h2 id="userOrdersTitle">Purchase history</h2>
+      <div class="admin-profile-summary" id="userOrderProfile"></div>
+      <p class="admin-message" id="userOrderStatus" aria-live="polite"></p>
+      <div class="admin-order-history" id="userOrderHistory"></div>
+      <div class="admin-form-actions"><button class="button button-outline" id="closeUserOrdersFooter" type="button">Close</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

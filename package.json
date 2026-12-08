@@ -1,0 +1,12 @@
+{
+  "name": "nexora-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix server run dev",
+    "start": "npm --prefix server start",
+    "admin:promote": "npm --prefix server run admin:promote --",
+    "test": "npm --prefix server test",
+    "check": "npm --prefix server run check"
+  }
+}
